@@ -1,0 +1,57 @@
+﻿@model IEnumerable<GeekedOnActivity.Models.Subscriber>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Package.Package_Name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Subscriber_Name)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Subscriber_Email)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Months_Subscribed)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.SbscriptionFee)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Package.Package_Name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Subscriber_Name)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Subscriber_Email)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Months_Subscribed)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.SbscriptionFee)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.Subscriber_Id }) |
+            @Html.ActionLink("Details", "Details", new { id=item.Subscriber_Id }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.Subscriber_Id })
+        </td>
+    </tr>
+}
+
+</table>
